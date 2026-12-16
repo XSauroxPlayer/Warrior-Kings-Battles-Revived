@@ -112,6 +112,12 @@ still playing, with its position, length and the exe return addresses on the sta
 - Profiles: unlocked levels and generals live in `saved\Users\Global.usr` (same name in every language); the
   per-player profile is named after `DEFAULT_PLAYER_PROFILE` ("Human Player" / "Giocatore umano"), so switching
   language only changes that profile's own preferences.
+- All generals unlocked (2026-12-16, user's choice): the unlockable generals are the PLAYER blocks of the game set's
+  .gsf files that inherit from "Kingmaker Player" and have a GENERAL_CATEGORY (base 77, Plus 77, Addon 80, GS 82,
+  B-MOD 77; the 4 templates have none). `tools/build.py` writes them to `Revived\<mod>_generals.txt`; at start the
+  DLL (`UnlockGenerals` in revived.cpp, ini `UnlockGenerals=1`) merges them into `<saved>\Users\Global.usr`
+  (UTF-16, keeps the other sections, creates the file with a new Guid if missing). Tested 2026-12-16 with minimized
+  starts: base 77 added, second start no change, GS new file 82, user's own file +25 with its 22 levels kept.
 - Crash after 1.5–2 h of play (Steam thread 350541595114578455).
 - Crash in `ExceptionReport.txt` of the Steam folder: access violation at 0x70109E. FIXED in the DLL
   (`revived.cpp` `loc_70109E_UnknownGeneral`). FUN_007001a0 writes the user profile; in its `Unlocked_Generals`

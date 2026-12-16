@@ -1,7 +1,8 @@
 // Warrior Kings: Battles Revived additions to the WK Universal Unofficial Patch (1.23 exe only):
 //  - settings in WKBRevived.ini next to the exe (game registry settings and UUP options);
 //  - mounts map packs, the chosen mod and our language/fix archives;
-//  - one saved games folder per mod.
+//  - one saved games folder per mod;
+//  - every Kingmaker general unlocked in the player's profile.
 #include "global.h"
 #include "revived.h"
 #include <algorithm>
@@ -280,6 +281,119 @@ static void CopyTree(const std::wstring &from, const std::wstring &to)
 	FindClose(h);
 }
 
+// ---------------------------------------------------------------------------------------------
+// Unlocked generals. Kingmaker generals become selectable once beaten in the campaign; the game keeps their
+// names in <saved>\Users\Global.usr (UTF-16, "Unlocked_Generals" ... "Unlocked_Generals_End"). Before the
+// game reads it, add every general of Revived\<mod>_generals.txt (made by tools\build.py from the game set).
+// [Revived] UnlockGenerals=0 turns it off.
+
+static std::vector<std::wstring> ReadLinesUtf8(const std::wstring &path)
+{
+	std::vector<std::wstring> out;
+	FILE *f = _wfopen(path.c_str(), L"rb");
+	if(!f) return out;
+	std::string text;
+	char buf[4096];
+	for(size_t n; (n = fread(buf, 1, sizeof(buf), f)) > 0; ) text.append(buf, n);
+	fclose(f);
+	size_t pos = 0;
+	while(pos < text.size()) {
+		size_t end = text.find('\n', pos);
+		if(end == std::string::npos) end = text.size();
+		std::string line = text.substr(pos, end - pos);
+		if(!line.empty() && line.back() == '\r') line.pop_back();
+		if(!line.empty()) {
+			std::wstring w(line.size(), 0);
+			w.resize(MultiByteToWideChar(CP_UTF8, 0, line.data(), (int)line.size(), &w[0], (int)w.size()));
+			out.push_back(w);
+		}
+		pos = end + 1;
+	}
+	return out;
+}
+
+static std::wstring Trim(const std::wstring &s)
+{
+	size_t a = s.find_first_not_of(L" \t"), b = s.find_last_not_of(L" \t");
+	return a == std::wstring::npos ? L"" : s.substr(a, b - a + 1);
+}
+
+static void UnlockGenerals(const std::wstring &usrPath, const std::wstring &listPath)
+{
+	std::vector<std::wstring> all = ReadLinesUtf8(listPath);
+	if(all.empty()) { RevLog("unlock generals: %S missing or empty", listPath.c_str()); return; }
+
+	// Current profile as lines (UTF-16LE with BOM), or a new one.
+	std::vector<std::wstring> lines;
+	if(FILE *f = _wfopen(usrPath.c_str(), L"rb")) {
+		std::wstring text;
+		wchar_t buf[2048];
+		for(size_t n; (n = fread(buf, sizeof(wchar_t), std::size(buf), f)) > 0; ) text.append(buf, n);
+		fclose(f);
+		if(!text.empty() && text[0] == 0xFEFF) text.erase(0, 1);
+		size_t pos = 0;
+		while(pos <= text.size()) {
+			size_t end = text.find(L'\n', pos);
+			if(end == std::wstring::npos) end = text.size();
+			std::wstring line = text.substr(pos, end - pos);
+			if(!line.empty() && line.back() == L'\r') line.pop_back();
+			lines.push_back(line);
+			pos = end + 1;
+		}
+	}
+	auto find = [&](const wchar_t *key) {
+		for(size_t i = 0; i < lines.size(); i++) if(Trim(lines[i]) == key) return (int)i;
+		return -1;
+	};
+	if(find(L"User") < 0 || find(L"End_User") < 0) {
+		GUID g;
+		CoCreateGuid(&g);
+		wchar_t guid[128];
+		swprintf_s(guid, L"\tGuid {%d %u %u %u %u %u %u %u %u %u %u}", (int)g.Data1, g.Data2, g.Data3,
+			g.Data4[0], g.Data4[1], g.Data4[2], g.Data4[3], g.Data4[4], g.Data4[5], g.Data4[6], g.Data4[7]);
+		lines = { L"User", L"", L"\tName \"Global\"", L"", guid, L"", L"End_User", L"" };
+	}
+
+	int begin = find(L"Unlocked_Generals"), end = find(L"Unlocked_Generals_End");
+	std::vector<std::wstring> have;
+	if(begin >= 0 && end > begin) {
+		for(int i = begin + 1; i < end; i++) {
+			std::wstring t = Trim(lines[i]);
+			if(t.size() >= 2 && t.front() == L'"' && t.back() == L'"') have.push_back(t.substr(1, t.size() - 2));
+		}
+		lines.erase(lines.begin() + begin, lines.begin() + end + 1);
+	} else {
+		begin = find(L"End_User");
+		lines.insert(lines.begin() + begin, L"");   // blank line between the new section and End_User
+	}
+	int added = 0;
+	for(auto &n : all)
+		if(std::find(have.begin(), have.end(), n) == have.end()) { have.push_back(n); added++; }
+	if(!added) { RevLog("unlock generals: all %d already unlocked", (int)have.size()); return; }
+
+	std::vector<std::wstring> section = { L"\tUnlocked_Generals", L"" };
+	for(auto &n : have) section.push_back(L"\t\t\"" + n + L"\"");
+	section.insert(section.end(), { L"", L"\tUnlocked_Generals_End" });
+	lines.insert(lines.begin() + begin, section.begin(), section.end());
+
+	std::wstring text = L"\xFEFF";
+	for(size_t i = 0; i < lines.size(); i++) {
+		text += lines[i];
+		if(i + 1 < lines.size()) text += L"\r\n";
+	}
+	std::wstring tmp = usrPath + L".tmp";
+	FILE *f = _wfopen(tmp.c_str(), L"wb");
+	if(!f) { RevLog("unlock generals: cannot write %S", tmp.c_str()); return; }
+	bool ok = fwrite(text.data(), sizeof(wchar_t), text.size(), f) == text.size();
+	ok = !fclose(f) && ok;
+	if(ok && MoveFileExW(tmp.c_str(), usrPath.c_str(), MOVEFILE_REPLACE_EXISTING))
+		RevLog("unlock generals: %d added, %d in %S", added, (int)have.size(), usrPath.c_str());
+	else {
+		DeleteFileW(tmp.c_str());
+		RevLog("unlock generals: cannot write %S", usrPath.c_str());
+	}
+}
+
 static void PrepareArchives()
 {
 	std::wstring root = g_gameDir;
@@ -306,6 +420,14 @@ static void PrepareArchives()
 		g_savedPtr = g_savedDir.c_str();
 	}
 	RevLog("saved games: %S", g_savedPtr);
+
+	if(RevIniInt(L"Revived", L"UnlockGenerals", 1)) {
+		std::wstring users = root + L"\\" + g_savedPtr + L"\\Users";
+		CreateDirectoryW((root + L"\\saved").c_str(), nullptr);
+		CreateDirectoryW((root + L"\\" + g_savedPtr).c_str(), nullptr);
+		CreateDirectoryW(users.c_str(), nullptr);
+		UnlockGenerals(users + L"\\Global.usr", root + L"\\Revived\\" + tag + L"_generals.txt");
+	}
 }
 
 static void __cdecl MountOurArchives(void *fs, void *list)

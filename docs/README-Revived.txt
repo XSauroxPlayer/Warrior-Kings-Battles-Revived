@@ -10,7 +10,8 @@ Install: back up "Warrior Kings - Battles.exe", extract this zip into the game f
 Grand Saljukis 3.1, B-MOD). The map packs are always on.
 
 What it fixes: complete Italian (texts and voices rebuilt on the English data, no silent or English-speaking
-unit), trebuchet that can be limbered and moved, profile save crash (0x70109E), English and Italian text
+unit), every Kingmaker general unlocked (UnlockGenerals=0 in the ini turns it off), trebuchet that can be
+limbered and moved, profile save crash (0x70109E), English and Italian text
 mistakes; includes AdrienTD's WK Universal Unofficial Patch 0.95. Settings: WKBRevived.ini (no registry).
 Saves and profiles: saved\ (one folder per mod).
 
@@ -34,7 +35,8 @@ Installazione: fai una copia di "Warrior Kings - Battles.exe", estrai questo zip
 9.5, WKB Plus Addon 3.3, Grand Saljukis 3.1, B-MOD). I map pack sono sempre attivi.
 
 Cosa corregge: italiano completo (testi e voci ricostruiti sui dati inglesi, nessuna unita' muta o che parla
-inglese), trabucco che si puo' smontare e spostare, crash nel salvataggio del profilo (0x70109E), errori nei testi
+inglese), tutti i generali del Kingmaker sbloccati (UnlockGenerals=0 nell'ini lo disattiva), trabucco che si
+puo' smontare e spostare, crash nel salvataggio del profilo (0x70109E), errori nei testi
 inglesi e italiani; include la WK Universal Unofficial Patch 0.95 di AdrienTD. Impostazioni: WKBRevived.ini
 (niente registro di sistema). Salvataggi e profili: saved\ (una cartella per mod).
 

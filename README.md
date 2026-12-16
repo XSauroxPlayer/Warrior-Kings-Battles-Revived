@@ -33,6 +33,8 @@ non-Steam game).
   translation already did for some units) or are synthetic (see below). No unit stays silent or speaks English.
 - **Mods, one at a time:** WKB Plus 9.5, WKB Plus Addon 3.3, Grand Saljukis 3.1, B-MOD. Each mod keeps its own saves
   and profiles (`saved\<mod>`).
+- **All generals unlocked:** every Kingmaker general can be picked in skirmish without playing the campaign first,
+  in the base game and in every mod (`UnlockGenerals=0` in the ini turns it off).
 - **Map packs always on:** Add92 MapPack 0.17, MapPack, Indonisgard.
 - **Trebuchet:** it can be limbered and moved again. The game had the commands and the icons but never offered
   them. *Limber* takes 4 seconds, then the trebuchet moves like a wagon. *Unlimber* sets it up to fire again. This
@@ -63,6 +65,7 @@ other units.
 | `Mod` | mod folder under `Mods\` (`WKB Plus`, `WKB Plus Addon`, `Grand Saljukis`, `B-MOD`); empty = original game |
 | `Language` | `en` or `it` |
 | `Log` | `1` = write `WKBRevived.log` (archives mounted, fixes applied) |
+| `UnlockGenerals` | `1` = every Kingmaker general unlocked in the profile (default); `0` = only the ones beaten in the campaign |
 | `SoundLog` | `1` = log every sound stopped before its end (diagnostics for cut-off voices) |
 
 Section `[UUP]` holds the options of AdrienTD's patch, with the same names as its `wkuup_settings.txt`. The game

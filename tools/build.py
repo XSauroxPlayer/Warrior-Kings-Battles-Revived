@@ -9,10 +9,11 @@ Usage: python tools/build.py [--steam DIR] [--src DIR] [--out DIR]
 game/ gets: the official 1.23 exe with the Large Address Aware flag, Steam's English data.bcp, our
 d3d8.dll (UUP + Revived, build it first with wrapper\\build_uup.bat), WKB Revived.exe (launcher\\build.bat), Maps\\ (map packs, always on),
 Mods\\<name>\\ (one folder per mod), Revived\\<mod>_<lang>.bcp (our fixes and texts per mod and
-language) and WKBRevived.ini. Saved games and settings already in game/ are kept.
+language), Revived\\<mod>_generals.txt (generals the DLL unlocks) and WKBRevived.ini. Saved games and settings already in game/ are kept.
 """
 import argparse
 import hashlib
+import re
 import shutil
 import subprocess
 import sys
@@ -168,6 +169,37 @@ def build_revived(src, data_bcp, mods, out):
                     todo.unlink()
 
 
+def kingmaker_generals(archives):
+    """Names of the Kingmaker generals a profile can unlock: the PLAYER blocks of the game set's .gsf files
+    that inherit from "Kingmaker Player" and have a GENERAL_CATEGORY (the templates have none)."""
+    best = {}
+    for a in archives:
+        for e in bcp.read_index(a):
+            k = e.path.lower()
+            if k.startswith("warrior kings game set/") and k.endswith(".gsf") and e.form != 2 \
+                    and (k not in best or e.filetime >= best[k][1].filetime):
+                best[k] = (a, e)
+    names = set()
+    for a, e in best.values():
+        text = bcp.read_file(a, e).decode("latin-1")
+        for m in re.finditer(r'^\s*PLAYER "([^"]+)"(.*?)(?=^\s*PLAYER "|\Z)', text, re.S | re.M):
+            body = m.group(2)
+            if re.search(r'^\s*INHERITS_FROM "Kingmaker Player"', body, re.M) and \
+                    re.search(r"^\s*GENERAL_CATEGORY\s", body, re.M):
+                names.add(m.group(1))
+    return sorted(names)
+
+
+def build_generals(data_bcp, mods, out):
+    """Revived\\<mod>_generals.txt: every unlockable general; the DLL adds them to the player's Global.usr."""
+    for mod, archives in [("Base", [])] + list(mods.items()):
+        names = kingmaker_generals([data_bcp] + archives)
+        if not names:
+            fail(f"no Kingmaker generals found for {mod}")
+        (out / "Revived" / f"{mod}_generals.txt").write_text("".join(n + "\n" for n in names), encoding="utf-8")
+        print(f"  Revived/{mod}_generals.txt: {len(names)} generals")
+
+
 def scripts_of(archives):
     """Game set scripts as the game sees them (newest FILETIME wins): {lower path: text}."""
     best = {}
@@ -268,6 +300,8 @@ def main():
         print("revived archives")
         game_mods = {m: [out / "Mods" / m / p.name for p in ps] for m, ps in mods.items()}
         build_revived(src, out / "data.bcp", game_mods, out)
+        print("unlocked generals")
+        build_generals(out / "data.bcp", game_mods, out)
         print("italian voices")
         build_voices(src, out / "data.bcp", game_mods, out)
     print(f"done: {out}")

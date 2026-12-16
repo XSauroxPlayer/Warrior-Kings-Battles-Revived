@@ -19,6 +19,7 @@ $required = @(
 )
 foreach ($tag in @('Base') + $mods) {
     foreach ($lang in 'en', 'it') { $required += "Revived\${tag}_$lang.bcp" }
+    $required += "Revived\${tag}_generals.txt"
 }
 $missing = $required | Where-Object { -not (Test-Path -LiteralPath (Join-Path $game $_)) }
 foreach ($mod in $mods) {

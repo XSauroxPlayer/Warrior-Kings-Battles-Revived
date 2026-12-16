@@ -42,6 +42,8 @@ non Steam.
   Nessuna unità resta muta o parla inglese.
 - **Mod, una alla volta:** WKB Plus 9.5, WKB Plus Addon 3.3, Grand Saljukis 3.1, B-MOD. Ogni mod ha i suoi
   salvataggi e profili (`saved\<mod>`).
+- **Tutti i generali sbloccati:** ogni generale del Kingmaker si può scegliere in schermaglia senza prima giocare la
+  campagna, nel gioco base e in ogni mod (`UnlockGenerals=0` nell'ini lo disattiva).
 - **Map pack sempre attivi:** Add92 MapPack 0.17, MapPack, Indonisgard.
 - **Trabucco:** si può di nuovo smontare e spostare. Il gioco aveva già comandi e icone, ma non li offriva mai.
   - *Smonta trabucco* richiede 4 secondi, poi il trabucco si muove come un carro.
@@ -78,6 +80,7 @@ alle registrazioni vere prese da altre unità.
 | `Mod` | cartella della mod in `Mods\` (`WKB Plus`, `WKB Plus Addon`, `Grand Saljukis`, `B-MOD`); vuota = gioco originale |
 | `Language` | `en` o `it` |
 | `Log` | `1` = scrive `WKBRevived.log` (archivi montati, correzioni applicate) |
+| `UnlockGenerals` | `1` = tutti i generali del Kingmaker sbloccati nel profilo (predefinito); `0` = solo quelli battuti nella campagna |
 | `SoundLog` | `1` = registra ogni suono interrotto prima della fine (diagnosi delle voci troncate) |
 
 La sezione `[UUP]` contiene le opzioni della patch di AdrienTD, con gli stessi nomi del suo `wkuup_settings.txt`.
