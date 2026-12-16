@@ -1,0 +1,24 @@
+# Voices for the synthetic Italian lines (lang/voices_tts_it.tsv): voice <TAB> reference clips, comma separated,
+# kind:path under "warrior kings game set/sounds/" (ita = official Italian, wk1 = first Warrior Kings in Italian,
+# wip = the Italian work-in-progress files, eng = English original, for units never dubbed in Italian).
+sapper	wk1:sapper/sapper_1a.wav,wk1:sapper/sapper_2a.wav,wk1:sapper/sapper_5a.wav,wk1:sapper/sapper_6a.wav,wk1:sapper/sapper_7a.wav,wk1:sapper/sapper_8a.wav
+gunner	wk1:gunner/gunner_1.wav,wip:gunner/gunner_4.wav,wk1:gunner/gunner_7.wav,wip:gunner/gunner_8.wav,ita:gunner/gunner_bayonet_unload_bayonet_1.wav
+cart	ita:cart/cart_1.wav,ita:cart/cart_2.wav,ita:cart/cart_3.wav,ita:cart/cart_5.wav
+behemoth	ita:behemoth/behemoth_1.wav,ita:behemoth/behemoth_3.wav,ita:behemoth/behemoth_5.wav,ita:behemoth/behemoth_6.wav,ita:behemoth/behemoth_7.wav
+barbarian	ita:barbarian/barbarian_1.wav,ita:barbarian/barbarian_2.wav,ita:barbarian/barbarian_6.wav,ita:barbarian/barbarian_8.wav,ita:barbarian/barbarian_9.wav
+priest	wk1:priest/priest_2a.wav,wk1:priest/priest_5a.wav,ita:bishop/bishop_2.wav
+bishop	ita:bishop/bishop_1.wav,ita:bishop/bishop_2.wav
+abaddon	wk1:abaddon/abaddon_4a.wav,wk1:abaddon/abaddon_6a.wav,wk1:abaddon/abaddon_5a.wav
+undead legion	wk1:undead legion/undead legion_1.wav,wk1:undead legion/undead legion_4.wav,wk1:undead legion/undead legion_6.wav
+archer	ita:archer/unaligned_archer_2.wav,ita:archer/unaligned_archer_3.wav,ita:archer/unaligned_archer_6.wav,ita:archer/unaligned_archer_1.wav
+saracen	ita:mercenary/mercenary_1.wav,ita:mercenary/mercenary_5.wav,ita:mercenary/mercenary_8.wav,ita:mercenary/mercenary_9.wav
+demon pikeman	ita:pagan pikeman/demon_pikeman_1.wav,ita:pagan pikeman/demon_pikeman_2.wav,ita:pagan pikeman/demon_pikeman_3.wav
+arch druid	eng:arch druid/arch_druid_issue_attack_3.wav,eng:arch druid/arch_druid_selected_3.wav,eng:arch druid/arch_druid_barkskin_1.wav,eng:arch druid/arch_druid_affirmative_1.wav
+cyclops	eng:cyclops/cyclops_attack3.wav,eng:cyclops/cyclops_attack4.wav,eng:cyclops/cyclops_attack5.wav,eng:cyclops/cyclops_attack6.wav
+mauler	eng:mauler/mauler attack 2.wav,eng:mauler/mauler affirm 3.wav,eng:mauler/mauler attack.wav,eng:mauler/mauler affirm 4.wav
+elemental	eng:stone elemental/stone_elemental_affirmative_2.wav,eng:stone elemental/stone_elemental_issue_attack_1.wav,eng:wood elemental/wood_elemental_selected_3.wav,eng:stone elemental/stone_elemental_issue_attack_3.wav,eng:gold elemental/gold_elemental_affirmative_3.wav,eng:stone elemental/stone_elemental_issue_attack_2.wav,eng:stone elemental/stone_elemental_affirmative_1.wav
+camelry	eng:camelry/camel1.wav
+generic	eng:generic voices/generic_affirmative_7.wav,eng:generic voices/generic_affirmative_8.wav
+affirmative 5	eng:affirmative/aye_5.wav,eng:affirmative/how_serve_5.wav,eng:affirmative/of_course_5.wav,eng:affirmative/wish_5.wav
+affirmative 6	eng:affirmative/aye_6.wav,eng:affirmative/how_serve_6.wav,eng:affirmative/of_course_6.wav,eng:affirmative/wish_6.wav
+heavy horseman	ita:heavy horseman/heavyhorseman_1.wav,ita:heavy horseman/heavyhorseman_3.wav,ita:heavy horseman/heavyhorseman_5.wav,ita:heavy horseman/heavyhorseman_7.wav,ita:heavy horseman/heavyhorseman_9.wav

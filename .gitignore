@@ -1,0 +1,21 @@
+# Game data, original discs, mods and sources: never committed.
+/Warrior Kings - Battles/
+/Warrior Kings - Battles.7z
+/Warrior Kings Battles 2026/
+/Warrior.Kings.Battles-GOG/
+/downloads/
+/decomp/
+# Build output and generated files.
+/game/
+/dist/
+/voices_tts/
+/wrapper/out/
+/launcher/out/
+# Work files, Python environments, models.
+/scratch/
+__pycache__/
+*.pyc
+*.obj
+*.pdb
+*.ilk
+*.log

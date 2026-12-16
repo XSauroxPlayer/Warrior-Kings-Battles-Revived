@@ -1,0 +1,169 @@
+# Synthetic Italian lines (Chatterbox Multilingual, voice cloned from the clips in lang/tts_voices_it.tsv), for
+# speech slots with no Italian recording of the same meaning. Packed into Revived/VoicesTTS_it.bcp, which
+# overrides Voices_it.bcp; delete that file to go back to the borrowed recordings.
+# target under "warrior kings game set/sounds/" <TAB> voice <TAB> Italian text <TAB> original line (EN / FR)
+
+# Sapper (official Italian is French; WK1 sapper lines cover the rest)
+sapper/sapper_affirmative_2.wav	sapper	Sì!	Yes! / Oui
+sapper/sapper_affirmative_3.wav	sapper	Sì, sire.	Aye.
+sapper/sapper_defuse_explosive_2.wav	sapper	Oooh! Ops! Ah ah, scherzavo!	Oooh! Oops! Haha, just kidding! / C'était pour rire !
+sapper/sapper_defuse_explosive_3.wav	sapper	Proprio io devo farlo?	Must it be me?
+sapper/sapper_explosive_mine_trigger_explosive_1.wav	sapper	Sarà divertente!	This'll be fun!
+sapper/sapper_explosive_mine_trigger_explosive_3.wav	sapper	Guardate qua!	Watch this!
+sapper/sapper_issue_attack_2.wav	sapper	Lo inchioderò al pavimento!	I'll nail him to the floor!
+sapper/sapper_issue_build_3.wav	sapper	La mia abilità non ha limiti!	My skill is boundless!
+sapper/sapper_selected_3.wav	sapper	Cosa c'è, sire?	What is it, sire?
+sapper/sapper_selected_4.wav	sapper	Sì?	Yes?
+sapper/sapper_selected_5.wav	sapper	Sono pronto a lavorare.	I'm ready to work.
+sapper/sapper_set_explosive_1.wav	sapper	Mettetevi comodi e godetevi lo spettacolo!	Sit back and watch the fireworks!
+sapper/sapper_set_explosive_2.wav	sapper	Spediamoli all'altro mondo!	Blow them to kingdom come!
+sapper/sapper_set_explosive_3.wav	sapper	Sarà un piacere!	It'll be a pleasure!
+
+# Gunner (official Italian is French)
+gunner/gunner_affirmative_2.wav	gunner	Subito, signore!	Right away, sir.
+gunner/gunner_affirmative_3.wav	gunner	Sì, mio signore.	Yes, Lord.
+gunner/gunner_bayonet_attackwill.wav	gunner	Attacco a volontà, signore!	Attacking at will, sir.
+gunner/gunner_bayonet_load_bayonet_1.wav	gunner	Inastate le baionette!	Fix bayonets.
+gunner/gunner_bayonet_load_bayonet_2.wav	gunner	Baionette pronte!	Bayonets at the ready!
+gunner/gunner_bayonet_load_bayonet_3.wav	gunner	Facciamoli a fette!	Time to slice and dice.
+gunner/gunner_bayonet_standing.wav	gunner	Manteniamo la posizione.	Standing ground.
+gunner/gunner_firewill.wav	gunner	Fuoco a volontà, signore!	Fire at will, sir.
+gunner/gunner_holding.wav	gunner	Teniamo la posizione!	Holding ground!
+gunner/gunner_holding_fire.wav	gunner	Non spariamo, signore.	Holding fire, Lord.
+gunner/gunner_issue_attack_2.wav	gunner	Aprite il fuoco!	Open fire!
+gunner/gunner_selected_2.wav	gunner	Il mio moschetto è carico.	My musket's primed.
+gunner/gunner_selected_3.wav	gunner	Viva la polvere da sparo!	Guns are good.
+gunner/gunner_selected_4.wav	gunner	Sì, signore.	Yes, sir.
+gunner/gunner_selected_5.wav	gunner	Attenti!	Attention!
+gunner/gunner_selected_6.wav	gunner	Sì?	Yes? / Oui ?
+gunner/gunner_skirmish.wav	gunner	In ordine sparso, signore!	Skirmishing, sir.
+gunner/gunner_training.wav	gunner	Addestramento in corso, signore!	Training under way, sir! / Formation en cours
+
+# Explosive cart (official Italian is French)
+explosive cart/explosive_cart_affirmative_1.wav	cart	Certo, Vostra Maestà!	Of course, Great One! / Entendu, Majesté
+explosive cart/explosive_cart_affirmative_2.wav	cart	Come comanda il mio signore!	As my liege commands!
+explosive cart/explosive_cart_affirmative_3.wav	cart	Via, via, via!	Go, go, go!
+explosive cart/explosive_cart_affirmative_4.wav	cart	Sì, padrone.	Yes, master.
+explosive cart/explosive_cart_affirmative_5.wav	cart	Certo.	Of course.
+explosive cart/explosive_cart_affirmative_6.wav	cart	Sì, grande signore!	Aye, great lord!
+explosive cart/explosive_cart_selected_1.wav	cart	Sono pronto a morire!	I'm ready to die!
+explosive cart/explosive_cart_selected_2.wav	cart	Datemi un bersaglio.	Give me a target.
+explosive cart/explosive_cart_selected_3.wav	cart	Facciamo saltare qualcosa!	Let's blow something up!
+explosive cart/explosive_cart_selected_4.wav	cart	Attenzione!	Careful!
+explosive cart/explosive_cart_selected_5.wav	cart	Sì, padrone!	Yes, master!
+explosive cart/explosive_cart_selected_6.wav	cart	Ehi!	Oi!
+explosive cart/explosive_cart_trigger_explosive_1.wav	cart	Ma perché ho accettato?!	Why did I agree to this?!
+explosive cart/explosive_cart_trigger_explosive_2.wav	cart	Addio a tutti!	Goodbye, everyone!
+explosive cart/explosive_cart_trigger_explosive_3.wav	cart	Questo farà male!	This'll hurt!
+
+# Imperial elephant (official Italian is French): voice of the behemoth handler
+imperial elephant/imperial_elephant_affirmative_1.wav	behemoth	Andiamo!	Let's go!
+imperial elephant/imperial_elephant_affirmative_2.wav	behemoth	Subito!	Right away.
+imperial elephant/imperial_elephant_affirmative_3.wav	behemoth	Sì.	Yes. / Oui
+imperial elephant/imperial_elephant_attackwill.wav	behemoth	Attacco a volontà, signore!	Attacking at will, sir.
+imperial elephant/imperial_elephant_issue_attack_3.wav	behemoth	Li schiacceremo!	We'll flatten them.
+imperial elephant/imperial_elephant_selected_2.wav	behemoth	Siamo pronti, sire.	We're ready, sire.
+imperial elephant/imperial_elephant_selected_3.wav	behemoth	Schiacceremo tutti gli eretici!	We'll crush all heretics.
+imperial elephant/imperial_elephant_selected_5.wav	behemoth	Sì, grande signore.	Yes, great lord.
+imperial elephant/imperial_elephant_selected_6.wav	behemoth	Pronti a travolgerli, signore.	Ready to stomp, Lord.
+imperial elephant/imperial_elephant_standing.wav	behemoth	Manteniamo la posizione.	Standing ground.
+
+# Vandavar (official Italian is French): voice of the barbarian
+vandavar/vandavar_affirmative_3.wav	barbarian	Certo, perché no?	Sure, why not?
+vandavar/vandavar_affirmative_4.wav	barbarian	Lo farò!	(German shout) / Je vais le faire !
+vandavar/vandavar_arson.wav	barbarian	Il fuoco è divertente!	Fire is fun! / Quel superbe feu !
+vandavar/vandavar_issue_attack_1.wav	barbarian	All'attacco!	(war cry) / À l'attaque !
+vandavar/vandavar_issue_attack_2.wav	barbarian	Morte e distruzione!	Death and mayhem!
+vandavar/vandavar_issue_attack_3.wav	barbarian	Al massacro!	To the slaughter!
+vandavar/vandavar_plunder.wav	barbarian	Saccheggio e rapina!	Plunder and pillage!
+vandavar/vandavar_selected_1.wav	barbarian	Devo saccheggiare qualcosa!	I need to plunder something!
+vandavar/vandavar_selected_2.wav	barbarian	Spogliamo i morti!	Let's loot the dead!
+vandavar/vandavar_selected_3.wav	barbarian	Dov'è il bottino?	Where's the booty?
+vandavar/vandavar_selected_4.wav	barbarian	Che volete?	(German) / Que voulez-vous ?
+vandavar/vandavar_selected_6.wav	barbarian	Chi, io?	Who, me?
+vandavar/vandavar_training.wav	barbarian	Addestramento in corso, signore!	Training under way!
+
+# Priest and bishop
+priest/priest_6a.wav	priest	Sto arrivando.	On my way.
+priest/priest_7a.wav	priest	Così sia.	So be it.
+priest/priest_aye_1.wav	priest	Sì.	Aye.
+priest/priest_aye_2.wav	priest	Sì, figliolo.	Aye.
+priest/priest_yes_1.wav	priest	Sì.	Yes.
+priest/priest_yes_2.wav	priest	Certo.	Yes.
+priest/priest_yes_3.wav	priest	Sì, signore.	Yes.
+bishop/bishop_4.wav	bishop	La mia spada salverà le loro anime.	My sword will save their souls.
+bishop/bishop_6.wav	bishop	Cosa, io?	What, me?
+abaddon/abaddon_8a.wav	abaddon	Così sia.	So be it.
+
+# Undead legion (the Italian files of WK1 were put on the wrong lines; legion_3 gets its real line in voices_it.tsv)
+undead legion/undead_legion_1.wav	undead legion	Morire è vivere.	To die is to live.
+undead legion/undead_legion_2.wav	undead legion	La vita è un'illusione. Solo la morte è reale.	Life is an illusion, only death is real.
+undead legion/undead_legion_4.wav	undead legion	Anime per i signori della morte.	Souls for the lords of death.
+undead legion/undead_legion_6.wav	undead legion	Nessuno può sfuggire alla morte.	No one can escape death.
+
+# Others with their own Italian voice
+archer/unaligned_archer_no_1.wav	archer	No, no!	No!
+saracen infantryman/saracen_infantry_yes_2.wav	saracen	Sì?	Yes?
+saracen infantryman/saracen_infantry_yes_3.wav	saracen	Sì.	Aye.
+argonnis/argonnis_misc.wav	demon pikeman	D'accordo.	D'accord.
+argonnis/argonnis_select.wav	demon pikeman	Sì.	Oui.
+
+# Units never dubbed in Italian: voice cloned from the English original
+arch druid/arch_druid_affirmative_1.wav	arch druid	Con la benedizione della natura.	With nature's blessing.
+arch druid/arch_druid_affirmative_2.wav	arch druid	Sì.	Yes.
+arch druid/arch_druid_affirmative_3.wav	arch druid	Per la dea!	For the goddess!
+arch druid/arch_druid_affirmative_4.wav	arch druid	Se insistete.	If you insist.
+arch druid/arch_druid_affirmative_5.wav	arch druid	Ma certamente.	Certainly.
+arch druid/arch_druid_affirmative_6.wav	arch druid	Se proprio devo.	If I must.
+arch druid/arch_druid_barkskin_1.wav	arch druid	Che la natura ti protegga.	Let nature be your ward.
+arch druid/arch_druid_create_tree_1.wav	arch druid	Che nasca la vita!	Let there be life!
+arch druid/arch_druid_entangle_1.wav	arch druid	Avanti, viticci e rampicanti!	Come forth, vines and creepers.
+arch druid/arch_druid_issue_attack_1.wav	arch druid	Sangue per il dio cornuto!	Blood for the horned god.
+arch druid/arch_druid_issue_attack_2.wav	arch druid	Li sistemerò col mio bastone.	I'll recycle them with my staff.
+arch druid/arch_druid_issue_attack_3.wav	arch druid	La Madre Terra esige un sacrificio.	The Earth Mother requires a sacrifice.
+arch druid/arch_druid_selected_1.wav	arch druid	Per la quercia e il cielo.	By oak and sky.
+arch druid/arch_druid_selected_3.wav	arch druid	Vita e morte sono una cosa sola.	Life and death are one.
+arch druid/arch_druid_selected_4.wav	arch druid	Eh?	Huh?
+arch druid/arch_druid_selected_5.wav	arch druid	Eh? Cosa?	Eh? What?
+arch druid/arch_druid_selected_6.wav	arch druid	Che c'è adesso?	What is it now?
+cyclops/cyclops_attack3.wav	cyclops	Volete che me ne sbarazzi?	You wish me to dispose of them?
+cyclops/cyclops_attack4.wav	cyclops	Me ne sbarazzerò.	I will dispose of them.
+cyclops/cyclops_attack5.wav	cyclops	E voi cadrete.	And you will fall.
+cyclops/cyclops_attack6.wav	cyclops	Li schiaccerò tutti!	I will crush them!
+cyclops/cyclops_confirmation1.wav	cyclops	Sì!	Yes!
+cyclops/cyclops_confirmation3.wav	cyclops	Ho capito.	I got it.
+mauler/mauler affirm.wav	mauler	Eh, credo di sì.	Uh, I guess.
+mauler/mauler affirm 1.wav	mauler	No, no.	No, no.
+mauler/mauler affirm 2.wav	mauler	Dannazione!	Damn!
+mauler/mauler affirm 3.wav	mauler	L'avete fatto apposta?	Did you mean to do that?
+mauler/mauler affirm 4.wav	mauler	E un altro!	And another one!
+mauler/mauler attack.wav	mauler	Questa parte mi piace.	I like this part.
+mauler/mauler attack 1.wav	mauler	Ci penso io!	On it!
+mauler/mauler attack 2.wav	mauler	Picchiare è divertente!	Hittin' stuff is fun!
+mauler/mauler attack 3.wav	mauler	Forse adesso ognuno andrà per la sua strada.	Maybe now we can get out of each other's way.
+stone elemental/stone_elemental_affirmative_1.wav	elemental	Certo.	Yes.
+stone elemental/stone_elemental_affirmative_2.wav	elemental	Sì, signore.	Yes, Lord.
+wood elemental/wood_elemental_affirmative_3.wav	elemental	Sì.	Aye.
+wood elemental/wood_elemental_selected_3.wav	elemental	Lasciatemi dormire.	Let me sleep.
+gold elemental/gold_elemental_affirmative_3.wav	elemental	Sì.	Yes.
+camelry/camel1.wav	camelry	Il cammello è pronto.	The camel is ready.
+generic voices/generic_affirmative_7.wav	generic	Sì, sì.	Uh-huh.
+generic voices/generic_affirmative_8.wav	generic	Va bene.	Okay.
+affirmative/aye_5.wav	affirmative 5	Sì, signore.	Aye, Lord.
+affirmative/how_serve_5.wav	affirmative 5	Come posso servirvi?	How can I serve?
+affirmative/of_course_5.wav	affirmative 5	Certo, sire.	Of course, sire.
+affirmative/wish_5.wav	affirmative 5	I vostri desideri sono ordini.	Your wish is my command.
+affirmative/aye_6.wav	affirmative 6	Sì, signore.	Aye, Lord.
+affirmative/how_serve_6.wav	affirmative 6	Come posso servirvi?	How can I serve?
+affirmative/of_course_6.wav	affirmative 6	Certo, sire.	Of course, sire.
+affirmative/wish_6.wav	affirmative 6	I vostri desideri sono ordini.	Your wish is my command.
+
+# Remaining English / French slots found by a second recognition pass (forced EN/FR/IT transcripts)
+cyclops/cyclops_attack2.wav	cyclops	Li annienterò tutti!	I will end them.
+cyclops/cyclops_confirmation2.wav	cyclops	Farò come comandate.	I will do as you command.
+stone elemental/stone_elemental_issue_attack_1.wav	elemental	Schiacciali!	(shout) Crush!
+stone elemental/stone_elemental_issue_attack_2.wav	elemental	Distruggili!	Smash!
+stone elemental/stone_elemental_issue_attack_3.wav	elemental	Alla carica!	Charge!
+undead legion/legion_select.wav	undead legion	Andiamo.	Let's go.
+saracen infantryman/saracen_infantry_yes_4.wav	saracen	Sì!	Yes!
+pillard/pillard_misc2.wav	heavy horseman	Sì!	Oui !
