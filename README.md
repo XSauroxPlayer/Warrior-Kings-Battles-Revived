@@ -52,9 +52,11 @@ non-Steam game).
 The Italian edition has no recording for 145 lines: lines that were in French, or that used another unit's
 voice with a different meaning. These lines were generated with
 [Chatterbox Multilingual](https://github.com/resemble-ai/chatterbox) (MIT), which reproduces the unit's own
-voice speaking a faithful Italian translation. They sound close to the originals but not identical. They are kept
+voice speaking a faithful Italian translation. The 23 spoken briefings of the Kingmaker campaign and three Arch Druid lines,
+which no Italian edition ever had, were made the same way: the narrator has the voice of the first Warrior Kings'
+Italian narrator. They sound close to the originals but not identical. They are kept
 apart, in `Revived\VoicesTTS_it.bcp`. Delete that file and those units go back to real recordings borrowed from
-other units.
+other units, and the briefings to English.
 
 ## Settings
 

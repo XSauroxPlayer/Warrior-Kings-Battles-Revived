@@ -66,10 +66,12 @@ non Steam.
 Per 145 battute l'edizione italiana non ha una registrazione adatta: battute in francese, o affidate alla voce di
 un'altra unità con un altro significato. Queste battute sono generate con
 [Chatterbox Multilingual](https://github.com/resemble-ai/chatterbox) (MIT). Il programma riproduce la voce
-dell'unità e le fa pronunciare una traduzione fedele. Il risultato somiglia agli originali, ma non è identico.
+dell'unità e le fa pronunciare una traduzione fedele. Allo stesso modo sono fatti i 23 briefing parlati della campagna
+Kingmaker e tre battute dell'Arcidruido, mai esistiti in italiano: il narratore ha la voce di quello italiano del
+primo Warrior Kings. Il risultato somiglia agli originali, ma non è identico.
 
 Le voci sintetiche stanno in un archivio a parte, `Revived\VoicesTTS_it.bcp`. Se lo cancelli, quelle unità tornano
-alle registrazioni vere prese da altre unità.
+alle registrazioni vere prese da altre unità e i briefing all'inglese.
 
 ## Impostazioni
 

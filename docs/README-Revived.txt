@@ -16,7 +16,7 @@ mistakes; includes AdrienTD's WK Universal Unofficial Patch 0.95. Settings: WKBR
 Saves and profiles: saved\ (one folder per mod).
 
 Synthetic voices: 145 Italian lines with no fitting recording were generated with Chatterbox Multilingual (MIT),
-in the unit's own voice. They are in Revived\VoicesTTS_it.bcp; delete it to use borrowed real recordings instead.
+in the unit's own voice, and so were the 23 spoken campaign briefings and 3 Arch Druid lines. They are in Revived\VoicesTTS_it.bcp; delete it to use borrowed real recordings instead.
 
 Multiplayer: the trebuchet change alters the game data, every player needs the same version.
 
@@ -41,7 +41,7 @@ inglesi e italiani; include la WK Universal Unofficial Patch 0.95 di AdrienTD. I
 (niente registro di sistema). Salvataggi e profili: saved\ (una cartella per mod).
 
 Voci sintetiche: 145 battute italiane senza una registrazione adatta sono generate con Chatterbox Multilingual
-(MIT), con la voce dell'unita'. Stanno in Revived\VoicesTTS_it.bcp; cancellalo per usare al loro posto
+(MIT), con la voce dell'unita', e cosi' i 23 briefing parlati della campagna e 3 battute dell'Arcidruido. Stanno in Revived\VoicesTTS_it.bcp; cancellalo per usare al loro posto
 registrazioni vere prese da altre unita'.
 
 Multigiocatore: la modifica al trabucco cambia i dati del gioco, tutti i giocatori devono avere la stessa versione.

@@ -237,10 +237,10 @@ def build_voices(src, data_bcp, mods, out):
 
 
 def build_voices_tts(out):
-    """Revived\\VoicesTTS_it.bcp: the synthetic lines of lang/voices_tts_it.tsv, packed after Voices_it.bcp so
+    """Revived\\VoicesTTS_it.bcp: the synthetic lines of lang/voices_tts_it.tsv and narration_it.tsv, packed after Voices_it.bcp so
     they win (newer time stamp, mounted later). Every listed line must have its wav in voices_tts/it."""
     import tts_it
-    targets = [t for t, _, _, _ in tts_it.lines()]
+    targets = [t for t, *_ in tts_it.lines() + tts_it.narration()]
     missing = [t for t in targets if not (VOICES_TTS / t).exists()]
     if missing:
         fail(f"{len(missing)} synthetic lines missing in {VOICES_TTS} (run tools/tts_it.py and tools/tts_pick.py), "

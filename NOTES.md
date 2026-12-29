@@ -50,6 +50,9 @@ translation. `lang/voices_tts_it.tsv` lists the lines, `lang/tts_voices_it.tsv` 
 `tools/tts_it.py` writes 4 takes per line, `tools/tts_pick.py` keeps the one speech recognition understands best
 (or the take named in `lang/tts_picks_it.tsv`) in `voices_tts/it/`, and the build packs them into
 `Revived/VoicesTTS_it.bcp`, mounted after `Voices_it.bcp`. Deleting that file brings back the borrowed lines.
+The same archive holds the 23 campaign briefings (`Sounds/Narration`, never recorded in Italian) and 3 Arch Druid lines
+of `lang/narration_it.tsv` (2026-12-29): made on the CPU sentence by sentence, cloned from 10 s of WK1's Italian
+narrator ("Celestial Level 7 - Map Briefing"), checked with Whisper, set to the loudness of the English file.
 The F5-TTS Italian finetune was tried first and had a foreign accent.
 
 Environments, all under `scratch/` (nothing in the user profile): `source scratch/tts/env.sh` sets every cache

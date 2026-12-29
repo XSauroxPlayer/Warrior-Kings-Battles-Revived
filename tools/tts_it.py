@@ -22,6 +22,7 @@ import voices   # noqa: E402
 
 SOUNDS = "warrior kings game set/sounds/"
 LINES = ROOT / "lang" / "voices_tts_it.tsv"
+NARRATION = ROOT / "lang" / "narration_it.tsv"
 VOICES = ROOT / "lang" / "tts_voices_it.tsv"
 TAKES = ROOT / "scratch" / "tts" / "takes"
 SR_OUT = 22050          # like the game's own files: mono, 16-bit
@@ -37,6 +38,11 @@ def table(path, cols):
 
 def lines():
     return [(SOUNDS + t, v, text, orig) for t, v, text, orig in table(LINES, 4)]
+
+
+def narration():
+    """Campaign briefings and Arch Druid lines never recorded in Italian: [(path, text)]."""
+    return [(SOUNDS + t, text) for t, text in table(NARRATION, 2)]
 
 
 def voice_refs():
